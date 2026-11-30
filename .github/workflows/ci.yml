@@ -5,6 +5,13 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # 允许在 Actions 页面手动触发，便于重跑（setup-python 偶发拉取失败时用）
+  workflow_dispatch:
+
+# 同一分支的新推送自动取消还没跑完的旧运行，省 runner 额度
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
