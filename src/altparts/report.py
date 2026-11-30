@@ -33,8 +33,10 @@ def detail_block(detail: PartDetail) -> str:
     """详情：参数 + 官方替代料。"""
     out = [
         "",
-        f"目标件：{detail.code}  {detail.model}  [{detail.brand}]  "
-        f"{detail.package}  库存 {detail.stock}",
+        (
+            f"目标件：{detail.code}  {detail.model}  [{detail.brand}]  "
+            f"{detail.package}  库存 {detail.stock}"
+        ),
     ]
     if detail.params:
         out.append("\n关键参数：")
@@ -62,10 +64,14 @@ def bom_report(result: dict, lines) -> str:
         "",
         "| 口径 | 结果 | 说明 |",
         "| --- | --- | --- |",
-        f"| 项数法 | {result['cn_lines']}/{result['total_lines']} = "
-        f"{result['item_rate']:.1%} | 还有多少位置依赖进口 |",
-        f"| 成本加权法 | {result['cn_cost']:.2f}/{result['total_cost']:.2f} 元 = "
-        f"{result['cost_rate']:.1%} | 钱实际流向了谁 |",
+        (
+            f"| 项数法 | {result['cn_lines']}/{result['total_lines']} = "
+            f"{result['item_rate']:.1%} | 还有多少位置依赖进口 |"
+        ),
+        (
+            f"| 成本加权法 | {result['cn_cost']:.2f}/{result['total_cost']:.2f} 元 = "
+            f"{result['cost_rate']:.1%} | 钱实际流向了谁 |"
+        ),
         "",
         "| 位号 | 数量 | 型号 | 厂牌 | 单价(元) | 金额 | 判定 |",
         "| --- | --- | --- | --- | --- | --- | --- |",
@@ -85,8 +91,10 @@ def bom_report(result: dict, lines) -> str:
     if result["unknown"]:
         out += [
             "",
-            f"> 有 {len(result['unknown'])} 个位号的厂牌未在内置国产库中识别，"
-            "已按「待确认」处理且**不计入国产**，这是保守口径。",
+            (
+                f"> 有 {len(result['unknown'])} 个位号的厂牌未在内置国产库中识别，"
+                "已按「待确认」处理且**不计入国产**，这是保守口径。"
+            ),
             "> 若确认其为国产，请提交 PR 补充到 `src/altparts/brands.py` 的 `CN_BRANDS`。",
         ]
     return "\n".join(out)

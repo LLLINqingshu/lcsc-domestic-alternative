@@ -114,17 +114,39 @@ altparts bom examples/bom_example.csv
 
 加 `--live` 会对每个非国产行实时查国产替代候选（会发起网络请求，注意频率）。
 
-### 4. 看内置厂牌库
-
-```bash
-altparts brands
-```
-
 BOM CSV 格式（必需列 `ref` / `qty` / `mpn`）：
 
 ```csv
 ref,qty,mpn,brand,unit_price_cny,note
 U1,1,ESP32-C3-MINI-1,ESPRESSIF,8.50,主控模组
+```
+
+### 4. 脚本集成（`--json`）
+
+四个子命令都支持 `--json`，输出结构化结果，方便接 jq、Excel 或自己的 CI 门禁：
+
+```bash
+altparts bom examples/bom_example.csv --json | jq '.summary.cost_rate'
+# 0.6767
+
+altparts search AMS1117-3.3 --cn --json | jq -r '.items[] | "\(.code)\t\(.brand)\t\(.package)"'
+```
+
+典型用法：在 CI 里给 BOM 设一条红线——国产化率低于阈值就让流水线失败。
+
+```bash
+rate=$(altparts bom bom.csv --json | jq '.summary.cost_rate')
+awk -v r="$rate" 'BEGIN{exit !(r < 0.9)}' || { echo "国产化率 $rate 低于 90%"; exit 1; }
+```
+
+### 5. 查常见问题
+
+遇到"价格为什么是美元""`[ -- ]` 是不是进口""接口报错怎么办"，先看 [docs/faq.md](docs/faq.md)。
+
+### 6. 看内置厂牌库
+
+```bash
+altparts brands
 ```
 
 ## 为什么国产化率必须报两个数

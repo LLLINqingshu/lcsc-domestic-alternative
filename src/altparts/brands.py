@@ -4,6 +4,8 @@
 车规/工业客户审核请以原厂声明与批次数据为准。欢迎 PR 补充厂牌。
 """
 
+from __future__ import annotations
+
 # 已收录的国产品牌写法（大写比对）。命中即标记 [国产]。
 CN_BRANDS = {
     # 模拟 / 电源
@@ -15,7 +17,7 @@ CN_BRANDS = {
     "CHANGJIANG", "NCE", "NCEPOWER", "TWT", "UNIROYAL", "UNI-ROYAL", "FH",
     "FENGHUA", "CJT", "CJTCHIP",
     # MCU / 存储 / 无线
-    "WCH", "GD", "GIGADEVICE", "HDSC", "HDSCSEMI", "BELLING", "REALTEK",
+    "WCH", "GD", "GIGADEVICE", "HDSC", "HDSCSEMI", "REALTEK",
     "ROCKCHIP", "ALLWINNER", "ESPRESSIF", "ESP", "NATION", "FMSC",
     # 传感 / 计量 / 温度
     "QST", "MIRAMEMS", "SINOWEALTH", "SINO", "GN SEMIC", "LUMISSIL",

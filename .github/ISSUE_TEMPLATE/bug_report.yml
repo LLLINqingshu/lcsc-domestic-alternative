@@ -1,0 +1,59 @@
+name: 接口或数据异常
+description: altparts 报错、查不到料、字段缺失、价格/库存不对
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。请注意：本工具的数据来自立创商城公开接口，**价格是美元、库存是全球零售库存**，
+        与你在线上下单助手看到的人民币价、贴片仓库存不一致属于正常现象，不是 bug。
+
+  - type: textarea
+    id: command
+    attributes:
+      label: 你执行的命令
+      description: 请粘贴完整命令（型号可以保留，不涉及隐私）
+      placeholder: altparts search AMS1117-3.3 --cn
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: 实际输出 / 报错
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 你期望的结果
+    validations:
+      required: false
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 运行 `altparts --version` 的输出
+      placeholder: altparts 0.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: env
+    attributes:
+      label: 系统与 Python 版本
+      placeholder: Windows 11 / Python 3.13.12
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 自查
+      options:
+        - label: 我已确认这不是"美元价 / 全球库存 vs 人民币价 / 贴片仓库存"的口径差异
+          required: true
