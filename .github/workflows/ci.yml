@@ -21,6 +21,14 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
         python-version: ["3.9", "3.11", "3.12"]
+        exclude:
+          # ubuntu-latest 现在指向 24.04，Python 3.9 在 24.04 上装不上
+          # （setup-python 拉取 3.9 时缺 openssl 1.1 依赖），改到 22.04 上测
+          - os: ubuntu-latest
+            python-version: "3.9"
+        include:
+          - os: ubuntu-22.04
+            python-version: "3.9"
 
     steps:
       - uses: actions/checkout@v4
